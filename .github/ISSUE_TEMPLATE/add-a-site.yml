@@ -1,0 +1,71 @@
+name: Add a launch site
+description: Suggest a place where makers can launch an app. Free to suggest; nobody pays to be on the list.
+title: "Add: "
+labels: ["add a site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a site. Every row on this list is checked against the site's own pages before it goes in, so please point to the pages that show each answer.
+        Running the site yourself is fine; just say so below.
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Homepage address
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: cadence
+    attributes:
+      label: How often do launches go out?
+      options: [Every day, Every week, Every month, No launch day (a directory)]
+    validations:
+      required: true
+  - type: dropdown
+    id: free
+    attributes:
+      label: Can a maker list for free?
+      options: ["Yes", "Yes, with limits or a long wait", "No"]
+    validations:
+      required: true
+  - type: input
+    id: paid
+    attributes:
+      label: Is there a paid way to go live faster, rank higher or be featured? If yes, the price.
+      placeholder: "No / Yes, $49 to skip the queue"
+    validations:
+      required: true
+  - type: dropdown
+    id: badge
+    attributes:
+      label: Must the maker add a badge or a link back to be listed?
+      options: ["No", "Yes", "Only for a followed (dofollow) link"]
+    validations:
+      required: true
+  - type: dropdown
+    id: link
+    attributes:
+      label: What kind of link does a listing get?
+      options: [Followed (dofollow), Nofollow, Followed only while the badge stays up, Followed only for winners, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: The site's own pages that show these answers
+      description: Pricing, FAQ, submit page or terms. One address per line.
+    validations:
+      required: true
+  - type: checkboxes
+    id: owner
+    attributes:
+      label: About you
+      options:
+        - label: I run this site.
